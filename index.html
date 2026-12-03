@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Metry · Geodesy &amp; Earth Observation</title>
+<meta name="description" content="Geodesy, GNSS and Earth-observation projects: volcano deformation, national ground motion, satellite flood mapping and a GNSS positioning engine.">
+<style>
+  :root { --ink:#16181d; --muted:#5b6370; --line:#e3e6ea; --bg:#fbfbfa; --accent:#0a5bd3; --card:#fff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 10px 0 14px; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: #2c3139; max-width: 760px; margin: 0 0 20px; }
+  .links { display:flex; flex-wrap:wrap; gap: 10px; }
+  .btn { display:inline-block; padding: 8px 14px; border:1px solid var(--line); border-radius: 8px; background:#fff; color:var(--ink); font-size:14px; }
+  .btn.primary { background: var(--ink); color:#fff; border-color: var(--ink); }
+  nav.toc { display:flex; flex-wrap:wrap; gap: 18px; padding: 16px 0; font-size: 14px; color: var(--muted); }
+  section.project { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .num { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+  h2 { font-size: 26px; line-height: 1.2; margin: 8px 0 10px; letter-spacing: -0.01em; }
+  .summary { color: #2c3139; max-width: 820px; }
+  .facts { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .fact b { display:block; font-size: 22px; letter-spacing: -0.01em; }
+  .fact span { font-size: 13px; color: var(--muted); }
+  figure { margin: 18px 0 8px; background:#fff; border:1px solid var(--line); border-radius: 10px; padding: 10px; }
+  figure img { width: 100%; height: auto; display:block; border-radius: 4px; }
+  figcaption { font-size: 13px; color: var(--muted); padding: 8px 4px 2px; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .tags { display:flex; flex-wrap:wrap; gap: 6px; margin: 12px 0 0; }
+  .tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #eef2f7; color: #334; }
+  ul.points { padding-left: 20px; margin: 10px 0; }
+  ul.points li { margin: 4px 0; }
+  .skills { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+  .skills div { background:#fff; border:1px solid var(--line); border-radius:10px; padding: 14px; }
+  .skills h3 { margin: 0 0 6px; font-size: 15px; }
+  .skills p { margin: 0; font-size: 14px; color: #2c3139; }
+  footer { padding: 40px 0 70px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Geodesy · GNSS · Earth Observation · Remote sensing</div>
+    <h1>Peter Metry: turning open geodetic and satellite data into decisions</h1>
+    <p class="lede">I build reproducible pipelines for GNSS, InSAR and multispectral imagery, from raw observations
+      to validated results, and I report uncertainty honestly. Based in Italy, working remotely across
+      EU, UK, US and GCC time zones.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/petermetry">GitHub</a>
+    </div>
+    <nav class="toc">
+      <a href="#campi-flegrei">01 Campi Flegrei GNSS</a>
+      <a href="#italy-vlm">02 Italy ground motion</a>
+      <a href="#flood">03 Satellite flood mapping</a>
+      <a href="#gnss-engine">04 GNSS engine</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="project" id="campi-flegrei">
+  <div class="num">01</div>
+  <h2>Campi Flegrei from the rim: GNSS geodesy of an accelerating caldera</h2>
+  <p class="summary">The open GNSS stations around Pozzuoli sit 9–14 km from the centre of uplift, where vertical
+    motion is only a few mm/yr. Using robust trajectory models and a Mogi source inversion, their
+    horizontal motion alone reconstructs the central uplift, and the comparison with INGV's measurements shows
+    the deformation source becoming effectively shallower.</p>
+  <div class="facts">
+    <div class="fact"><b>3.2 ± 0.4 km</b><span>source depth, 2016–2018, χ²/dof 1.0</span></div>
+    <div class="fact"><b>1.1 m of 1.7 m</b><span>central uplift recovered from 9–11 km away</span></div>
+    <div class="fact"><b>2.7 → 1.8 km</b><span>effective source depth, 2005–19 vs 2025–26</span></div>
+    <div class="fact"><b>22 cm</b><span>fake jump caught in public data (antenna metadata)</span></div>
+  </div>
+  <figure><img src="assets/cf_uplift.jpg" alt="Implied central uplift from rim GNSS stations vs INGV measurements" loading="lazy">
+    <figcaption>Uplift at the caldera centre reconstructed from horizontal GNSS motion at the rim, against published INGV values.</figcaption></figure>
+  <ul class="points">
+    <li>P-spline trajectory models with offsets from equipment logs, metadata and data-driven detection</li>
+    <li>Mogi inversion with regional-motion terms, Monte Carlo uncertainty and the depth–volume trade-off mapped</li>
+    <li>Validation data never used in fitting; config-driven, tested, runs in 15 s</li>
+  </ul>
+  <div class="tags"><span class="tag">GNSS time series</span><span class="tag">Inverse modelling</span><span class="tag">Volcano geodesy</span><span class="tag">Python · SciPy</span></div>
+  <p><a href="https://github.com/petermetry/campi-flegrei-gnss">Code and write-up →</a></p>
+</section>
+
+<section class="project" id="italy-vlm">
+  <div class="num">02</div>
+  <h2>Is Italy sinking? A national vertical-land-motion screen</h2>
+  <p class="summary">876 permanent GNSS stations go through explicit quality flags and then a Gaussian-process
+    (kriging) surface with calibrated uncertainty. The surface is used to screen coastal cities and railways.
+    An EGMS InSAR layer (DuckDB → GeoParquet → hotspots) adds the local detail GNSS can't resolve.</p>
+  <div class="facts">
+    <div class="fact"><b>542 / 876</b><span>stations pass QC, every exclusion mapped</span></div>
+    <div class="fact"><b>96%</b><span>2σ coverage on held-out spatial blocks</span></div>
+    <div class="fact"><b>−1.6 mm/yr</b><span>Venice and Ravenna: +4 cm relative sea level by 2050</span></div>
+    <div class="fact"><b>≈1,170 km</b><span>railway on ground sinking &gt;1 mm/yr</span></div>
+  </div>
+  <figure><img src="assets/it_vlm.jpg" alt="Vertical land motion surface for Italy and its uncertainty" loading="lazy">
+    <figcaption>Vertical land motion (Gaussian-process mean) and 1σ prediction uncertainty, EPSG:3035, Cloud-Optimised GeoTIFF.</figcaption></figure>
+  <div class="tags"><span class="tag">Geostatistics</span><span class="tag">Spatial cross-validation</span><span class="tag">EGMS / InSAR</span><span class="tag">DuckDB · GeoParquet · COG</span></div>
+  <p><a href="https://github.com/petermetry/italy-ground-motion">Code and write-up →</a></p>
+</section>
+
+<section class="project" id="flood">
+  <div class="num">03</div>
+  <h2>Mapping the May 2023 Emilia-Romagna flood from Sentinel-2, and measuring honestly how well it worked</h2>
+  <p class="summary">A cloud-native pipeline streams only the needed pixels from the public Sentinel-2 archive and
+    compares four flood-mapping methods, from a one-line index threshold to a classifier with hand labels.
+    Their accuracy and the flooded area are estimated from a stratified, photo-interpreted reference sample
+    with proper confidence intervals.</p>
+  <div class="facts">
+    <div class="fact"><b>84 ± 43 km²</b><span>sample-based flood area (95% CI)</span></div>
+    <div class="fact"><b>F1 0.79</b><span>best method: the simplest one (MNDWI &gt; 0)</span></div>
+    <div class="fact"><b>~150 MB</b><span>streamed by COG range reads instead of GBs of scenes</span></div>
+    <div class="fact"><b>0 leakage</b><span>model selection never touched the reference sample</span></div>
+  </div>
+  <figure><img src="assets/er_flood.jpg" alt="Sentinel-2 false colour of the flooded plain and the mapped flood" loading="lazy">
+    <figcaption>Sentinel-2, 23 May 2023: false colour (left) and mapped flood vs permanent water (right).</figcaption></figure>
+  <figure><img src="assets/er_accuracy.jpg" alt="Accuracy of four methods with confidence intervals" loading="lazy">
+    <figcaption>Design-based accuracy (Olofsson/Stehman estimators): the fancier models didn't beat a threshold, and the evaluation shows why.</figcaption></figure>
+  <div class="tags"><span class="tag">STAC · COG</span><span class="tag">Sentinel-2</span><span class="tag">Gradient boosting</span><span class="tag">Accuracy assessment</span></div>
+  <p><a href="https://github.com/petermetry/emilia-romagna-flood">Code and write-up →</a></p>
+</section>
+
+<section class="project" id="gnss-engine">
+  <div class="num">04</div>
+  <h2>GNSS positioning from scratch: from metres to millimetres</h2>
+  <p class="summary">A readable positioning engine in pure Python: RINEX parsing, broadcast orbits, atmospheric
+    models, least-squares and Kalman-filter SPP, DGNSS, and double-difference RTK with LAMBDA integer
+    ambiguity resolution, validated on real dual-frequency data.</p>
+  <div class="facts">
+    <div class="fact"><b>1.4 m → 7 mm</b><span>horizontal RMS, SPP → fixed RTK</span></div>
+    <div class="fact"><b>100%</b><span>RTK fix rate, median ratio 122</span></div>
+    <div class="fact"><b>0.02 mm</b><span>forward vs reversed baseline</span></div>
+    <div class="fact"><b>LAMBDA</b><span>verified against brute-force search</span></div>
+  </div>
+  <div class="two">
+    <figure><img src="assets/gnss_ladder.jpg" alt="Accuracy ladder from SPP to RTK" loading="lazy"><figcaption>What each modelling step buys.</figcaption></figure>
+    <figure><img src="assets/gnss_rtk.jpg" alt="Kinematic RTK float vs fixed" loading="lazy"><figcaption>Kinematic RTK: float vs integer-fixed positions.</figcaption></figure>
+  </div>
+  <div class="tags"><span class="tag">GNSS algorithms</span><span class="tag">Kalman filtering</span><span class="tag">RTK · LAMBDA</span><span class="tag">NumPy</span></div>
+  <p><a href="https://github.com/petermetry/gnss-positioning-engine">Code and write-up →</a></p>
+</section>
+
+<section class="project" id="skills" style="border-bottom:none">
+  <div class="num">Skills</div>
+  <h2>What I bring to a remote team</h2>
+  <div class="skills">
+    <div><h3>Geodesy &amp; GNSS</h3><p>Reference frames, time-series analysis, PPP/RTK concepts, ambiguity resolution, deformation modelling.</p></div>
+    <div><h3>Earth observation</h3><p>Sentinel-1/2, InSAR products (EGMS), spectral indices, change detection, accuracy assessment.</p></div>
+    <div><h3>Geospatial data engineering</h3><p>STAC, COG, GeoParquet, DuckDB, rasterio/GDAL, GeoPandas, pyproj; config-driven, cached pipelines.</p></div>
+    <div><h3>Statistics &amp; ML</h3><p>Kriging/Gaussian processes, spatial cross-validation, Monte Carlo uncertainty, gradient boosting, leakage control.</p></div>
+    <div><h3>Engineering practice</h3><p>Python packaging, pytest, CI, reproducible environments, clear written documentation for async work.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 Peter Metry. Built from open data: NGL, INGV, EGMS, Copernicus Sentinel-2 &amp; DEM, GSI GEONET via RTKLIB samples, Natural Earth.</div></footer>
+</body>
+</html>
