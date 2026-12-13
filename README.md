@@ -1,14 +1,40 @@
-# Earth Observation and Remote Sensing
+# Portfolio: Robotics, Machine Learning, GNSS and Earth Observation
 
-Portfolio site for my geodesy, GNSS and Earth-observation projects, served by GitHub Pages at
+Portfolio site for my robotics, machine-learning, GNSS and Earth-observation projects, served by GitHub Pages at
 **https://petermetry.github.io**.
+
+## Robotics
+
+| Project | Repository |
+|---|---|
+| 3D trajectory tracking with a Franka Panda arm and reinforcement learning (PPO) | [rl-trajectory-tracker](https://github.com/petermetry/rl-trajectory-tracker) |
+| Serial data acquisition and live plotting for microcontrollers | [Microcontroller-Data-Acquisition](https://github.com/petermetry/Microcontroller-Data-Acquisition) |
+
+## Machine learning
+
+| Project | Repository |
+|---|---|
+| Robot soccer perception on HSLVision (CNN classification, box regression, auto-labelling) | private, available on request |
+
+## GNSS
 
 | Project | Repository |
 |---|---|
 | Campi Flegrei GNSS deformation and Mogi inversion | [campi-flegrei-gnss](https://github.com/petermetry/campi-flegrei-gnss) |
 | Italy vertical land motion (GNSS + EGMS) | [italy-ground-motion](https://github.com/petermetry/italy-ground-motion) |
-| Emilia-Romagna 2023 flood from Sentinel-2 | [emilia-romagna-flood](https://github.com/petermetry/emilia-romagna-flood) |
 | GNSS positioning engine (SPP → RTK with LAMBDA) | [gnss-positioning-engine](https://github.com/petermetry/gnss-positioning-engine) |
+
+## Earth observation
+
+| Project | Repository |
+|---|---|
+| Emilia-Romagna 2023 flood from Sentinel-2 | [emilia-romagna-flood](https://github.com/petermetry/emilia-romagna-flood) |
+| Strait of Hormuz ship detection and Kharg Island oil spill from Sentinel-1 | [Ship-Detection-using-SAR-Imagery](https://github.com/petermetry/Ship-Detection-using-SAR-Imagery) |
+
+## Other
+
+| Project | Repository |
+|---|---|
 | Open-data issue reports | [geo-open-source-reports](https://github.com/petermetry/geo-open-source-reports) |
 
 Plain HTML and CSS, no build step. Edit `index.html` and push.
