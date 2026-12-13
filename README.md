@@ -1,7 +1,7 @@
 # Portfolio: Robotics, Machine Learning, GNSS and Earth Observation
 
 Portfolio site for my robotics, machine-learning, GNSS and Earth-observation projects, served by GitHub Pages at
-**https://petermetry.github.io**.
+**https://petermetry.github.io/Earth-Obserrvation-and-Remote-Sensing/**.
 
 ## Robotics
 
