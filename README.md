@@ -1,4 +1,4 @@
-# petermetry.github.io
+# Earth Observation and Remote Sensing
 
 Portfolio site for my geodesy, GNSS and Earth-observation projects, served by GitHub Pages at
 **https://petermetry.github.io**.
