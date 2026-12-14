@@ -104,15 +104,18 @@
       <div class="fact"><b>7-DoF</b><span>joint-velocity control of a Franka Panda</span></div>
       <div class="fact"><b>3 look-ahead</b><span>future target points in the observation</span></div>
       <div class="fact"><b>5 mm</b><span>sensor noise on the measured end-effector position</span></div>
-      <div class="fact"><b>500k steps</b><span>PPO training, best model kept on a noise-free evaluation run</span></div>
+      <div class="fact"><b>2.1 cm</b><span>mean tracking error after the first 2 s, over 20 noisy runs</span></div>
     </div>
     <ul class="points">
       <li>Custom Gymnasium environment, validated with Stable-Baselines3's environment checker</li>
-      <li>Reward: exponential distance term minus smoothness and energy penalties; episodes stop if the arm drifts more than 0.5 m</li>
-      <li>Evaluation script reports mean and maximum tracking error and plots the tracked path in 3D</li>
+      <li>Reward: exponential distance term minus smoothness and energy penalties, with a penalty and episode end if the arm drifts more than 0.5 m</li>
+      <li>20 / 20 evaluation runs completed; 95% of errors after the first 2 s are under 7.7 cm, with one hard stretch of the path that peaks near 10 cm</li>
+      <li>Found and fixed three training bugs: shared physics clients, a target clock 12× faster than the arm, and a reward that paid the agent to end episodes early</li>
     </ul>
+    <figure><img src="assets/rl_tracking.jpg" alt="End-effector path against the target figure-eight, and tracking error over time" loading="lazy">
+      <figcaption>The trained policy following the figure-eight, and its tracking error over 20 runs with 5 mm sensor noise.</figcaption></figure>
     <div class="tags"><span class="tag">Reinforcement learning</span><span class="tag">PPO · Stable-Baselines3</span><span class="tag">PyBullet</span><span class="tag">Gymnasium</span></div>
-    <p><a href="https://github.com/petermetry/rl-trajectory-tracker">Code →</a></p>
+    <p><a href="https://github.com/petermetry/rl-trajectory-tracker">Code and results →</a></p>
 
     <div class="mini" id="daq">
       <h4>Microcontroller data acquisition</h4>
