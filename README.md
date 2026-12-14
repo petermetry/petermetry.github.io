@@ -15,6 +15,7 @@ Portfolio site for my robotics, machine-learning, GNSS and Earth-observation pro
 | Project | Repository |
 |---|---|
 | Robot soccer perception on HSLVision (CNN classification, box regression, auto-labelling) | private, available on request |
+| Behaviour cloning of push and walk policies in MuJoCo (Sokoban, maze navigation) | private, available on request |
 
 ## GNSS
 
