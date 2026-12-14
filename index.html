@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peter Metry · Robotics, Machine Learning, GNSS &amp; Earth Observation</title>
-<meta name="description" content="Robotics, machine learning, GNSS and Earth-observation projects: robot-arm control with reinforcement learning, robot-soccer perception, volcano deformation, national ground motion, a GNSS positioning engine, satellite flood mapping and SAR ship detection.">
+<meta name="description" content="Robotics, machine learning, GNSS and Earth-observation projects: robot-arm control with reinforcement learning, robot-soccer perception, volcano deformation, national ground motion, a GNSS positioning engine, satellite flood mapping, InSAR, lava-flow mapping and SAR ship detection.">
 <style>
   :root { --ink:#16181d; --muted:#5b6370; --line:#e3e6ea; --bg:#fbfbfa; --accent:#0a5bd3; --card:#fff; }
   * { box-sizing: border-box; }
@@ -77,7 +77,7 @@
       <a href="#robotics"><div class="count">1 project + 1 tool</div><b>Robotics</b><span>Robot-arm control with RL, sensor data acquisition</span></a>
       <a href="#machine-learning"><div class="count">1 project</div><b>Machine learning</b><span>Robot-soccer perception with CNNs</span></a>
       <a href="#gnss"><div class="count">3 projects</div><b>GNSS</b><span>Volcano deformation, ground motion, RTK engine</span></a>
-      <a href="#earth-observation"><div class="count">2 projects</div><b>Earth observation</b><span>Flood mapping, SAR ship and oil-spill detection</span></a>
+      <a href="#earth-observation"><div class="count">5 projects</div><b>Earth observation</b><span>Flood mapping, InSAR, lava flows, SAR ship and oil-spill detection</span></a>
     </nav>
   </div>
 </header>
@@ -273,6 +273,33 @@
     </ul>
     <div class="tags"><span class="tag">Sentinel-1 SAR</span><span class="tag">Google Earth Engine</span><span class="tag">Ship detection</span><span class="tag">Oil-spill mapping</span></div>
     <p><a href="https://github.com/petermetry/Ship-Detection-using-SAR-Imagery">Code and slides →</a></p>
+  </article>
+
+  <article class="project" id="lab-projects">
+    <div class="num">08</div>
+    <h3>Floods, earthquakes and lava from Sentinel-1 and Sentinel-2: three event studies</h3>
+    <p class="summary">Three lab projects for the Space Geodesy and Geomatics course at Sapienza University of Rome,
+      each processed from the Copernicus products and checked against an independent source.</p>
+    <div class="mini" id="valencia-flood">
+      <h4>Valencia flood, October 2024 (Sentinel-1 SAR)</h4>
+      <p>Two-date VV backscatter change detection in SNAP maps 58.6 km² of new flood water two days after the
+        DANA. A threshold sweep moves the area from 28 to 71 km² between −20 and −16 dB: the threshold, not the
+        method, dominates the result.</p>
+    </div>
+    <div class="mini" id="venezuela-insar">
+      <h4>Venezuela earthquakes, June 2026 (Sentinel-1 InSAR)</h4>
+      <p>A coseismic interferogram from ASF HyP3 shows up to 0.30 m of line-of-sight motion on the La Guaira
+        coast, where NISAR's 60 cm of westward motion predicts 0.40 m in this geometry. Near the epicentres
+        unwrapping fails, and the wrapped fringes carry the evidence.</p>
+    </div>
+    <div class="mini" id="etna-lava">
+      <h4>Etna lava flows, August 2026 (Sentinel-2 SWIR)</h4>
+      <p>A hot-spot index on a scene from during the eruption maps 2.38 km² of active lava, against INGV's
+        2 km². A post-event change map classed 73% of that lava as unchanged: image timing mattered more than
+        the method.</p>
+    </div>
+    <div class="tags"><span class="tag">Sentinel-1 SAR</span><span class="tag">InSAR · ASF HyP3</span><span class="tag">Sentinel-2 SWIR</span><span class="tag">ESA SNAP · QGIS</span></div>
+    <p class="note">Private repositories: code available on request.</p>
   </article>
 </section>
 

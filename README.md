@@ -30,6 +30,9 @@ Portfolio site for my robotics, machine-learning, GNSS and Earth-observation pro
 |---|---|
 | Emilia-Romagna 2023 flood from Sentinel-2 | [emilia-romagna-flood](https://github.com/petermetry/emilia-romagna-flood) |
 | Strait of Hormuz ship detection and Kharg Island oil spill from Sentinel-1 | [Ship-Detection-using-SAR-Imagery](https://github.com/petermetry/Ship-Detection-using-SAR-Imagery) |
+| Valencia 2024 flood from Sentinel-1 SAR change detection | private, available on request |
+| Venezuela 2026 earthquakes: coseismic Sentinel-1 interferogram | private, available on request |
+| Etna 2026 lava flows from Sentinel-2 SWIR | private, available on request |
 
 ## Other
 
