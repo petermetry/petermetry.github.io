@@ -1,7 +1,7 @@
-# Portfolio: Robotics, Machine Learning, GNSS and Earth Observation
+# Peter Metry: Robotics, Machine Learning, GNSS and Earth Observation
 
 Portfolio site for my robotics, machine-learning, GNSS and Earth-observation projects, served by GitHub Pages at
-**https://petermetry.github.io/Earth-Obserrvation-and-Remote-Sensing/**.
+**https://petermetry.github.io**.
 
 ## Robotics
 
@@ -14,7 +14,7 @@ Portfolio site for my robotics, machine-learning, GNSS and Earth-observation pro
 
 | Project | Repository |
 |---|---|
-| Robot soccer perception on HSLVision (CNN classification, box regression, auto-labelling) | private, available on request |
+| Robot soccer perception on HSLVision (CNN classification, box regression, auto-labelling) | [robot-soccer-perception](https://github.com/petermetry/robot-soccer-perception) |
 | Behaviour cloning of push and walk policies in MuJoCo (Sokoban, maze navigation) | private, available on request |
 
 ## GNSS
@@ -42,3 +42,5 @@ Portfolio site for my robotics, machine-learning, GNSS and Earth-observation pro
 | Open-data issue reports | [geo-open-source-reports](https://github.com/petermetry/geo-open-source-reports) |
 
 Plain HTML and CSS, no build step. Edit `index.html` and push.
+
+Contact: [LinkedIn](https://it.linkedin.com/in/petermetry) · [ORCID](https://orcid.org/0000-0003-3980-7613)
