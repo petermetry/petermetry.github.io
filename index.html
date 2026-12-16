@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peter Metry · Robotics, Machine Learning, GNSS &amp; Earth Observation</title>
-<meta name="description" content="Robotics, machine learning, GNSS and Earth-observation projects: robot-arm control with reinforcement learning, robot-soccer perception, behaviour cloning for robot control, volcano deformation, national ground motion, a GNSS positioning engine, satellite flood mapping, InSAR, lava-flow mapping and SAR ship detection.">
+<meta name="description" content="Robotics, machine learning, GNSS and Earth-observation projects: robot-arm control with reinforcement learning, robot-soccer perception, behaviour cloning for robot control, machine-learning surrogates for CFD, volcano deformation, national ground motion, a GNSS positioning engine, satellite flood mapping, InSAR, lava-flow mapping and SAR ship detection.">
 <style>
   :root { --ink:#16181d; --muted:#5b6370; --line:#e3e6ea; --bg:#fbfbfa; --accent:#0a5bd3; --card:#fff; }
   * { box-sizing: border-box; }
@@ -77,7 +77,7 @@
     </div>
     <nav class="toc" aria-label="Areas">
       <a href="#robotics"><div class="count">1 project + 1 tool</div><b>Robotics</b><span>Robot-arm control with RL, sensor data acquisition</span></a>
-      <a href="#machine-learning"><div class="count">2 projects</div><b>Machine learning</b><span>Robot-soccer perception, behaviour cloning for robot control</span></a>
+      <a href="#machine-learning"><div class="count">3 projects</div><b>Machine learning</b><span>Robot-soccer perception, behaviour cloning, CFD surrogate models</span></a>
       <a href="#gnss"><div class="count">3 projects</div><b>GNSS</b><span>Volcano deformation, ground motion, RTK engine</span></a>
       <a href="#earth-observation"><div class="count">5 projects</div><b>Earth observation</b><span>Flood mapping, InSAR, lava flows, SAR ship and oil-spill detection</span></a>
     </nav>
@@ -179,6 +179,30 @@
     <div class="tags"><span class="tag">Behaviour cloning · Keras / TensorFlow</span><span class="tag">MuJoCo</span><span class="tag">Ensembles</span><span class="tag">Robot control</span></div>
     <p class="note">Private repository: code available on request.</p>
   </article>
+  <article class="project" id="cfd-surrogate">
+    <div class="num">04</div>
+    <h3>Predicting CFD room temperatures with machine learning (EinB2025 paper)</h3>
+    <p class="summary">628 steady RANS simulations of a 5 × 4 × 3 m test room in Ansys Fluent, run over occupancy,
+      supply airflow and outdoor temperature, train six surrogate models, from linear regression to a feed-forward
+      neural network. The best model then fills in the 20 simulations that failed to converge. Presented at the
+      12th International Conference "Energy in Buildings 2025" (ASHRAE Hellenic Chapter, Athens) with Michael Magdy
+      Wahba and Shenouda Mekhael.</p>
+    <div class="facts">
+      <div class="fact"><b>648 runs</b><span>0–11 occupants × 0.09–0.49 kg/s supply air × 308–328 K outdoors</span></div>
+      <div class="fact"><b>0.12 K</b><span>mean absolute error of the neural network on held-out CFD cases (R² 0.98)</span></div>
+      <div class="fact"><b>&lt; 5 ms</b><span>per prediction, against 2–3 h per CFD run on an 8-core CPU</span></div>
+      <div class="fact"><b>20</b><span>failed CFD runs predicted by the surrogate</span></div>
+    </div>
+    <figure><img src="assets/cfd_contours.jpg" alt="CFD temperature and velocity contours of the test room at 1 m height" loading="lazy">
+      <figcaption>Temperature (left) and velocity (right) at 1 m height: 11 occupants, 0.49 kg/s supply air, 328 K outdoors.</figcaption></figure>
+    <ul class="points">
+      <li>Six models on the same three inputs: linear and quadratic regression, random forest, XGBoost, a small CNN and a 64-128-64 ReLU network with dropout and L2 regularisation</li>
+      <li>Mesh of about 8.9 million tetrahedral elements with inflation layers; k–ε turbulence with Boussinesq buoyancy</li>
+      <li>Compared with a week of in-room temperature logs from a wireless sensor through air-conditioner on/off cycles</li>
+    </ul>
+    <div class="tags"><span class="tag">Surrogate modelling</span><span class="tag">CFD · Ansys Fluent</span><span class="tag">Neural networks · XGBoost</span><span class="tag">Building energy</span></div>
+    <p><a href="https://doi.org/10.5281/zenodo.17639577">Paper (DOI)</a> · <a href="https://github.com/petermetry/ml-cfd-surrogate">Paper, full report and slides →</a></p>
+  </article>
 </section>
 
 <!-- ============================== GNSS ============================== -->
@@ -189,7 +213,7 @@
   </div>
 
   <article class="project" id="campi-flegrei">
-    <div class="num">04</div>
+    <div class="num">05</div>
     <h3>Campi Flegrei from the rim: GNSS geodesy of an accelerating caldera</h3>
     <p class="summary">The open GNSS stations around Pozzuoli sit 9–14 km from the centre of uplift, where vertical
       motion is only a few mm/yr. Using robust trajectory models and a Mogi source inversion, their
@@ -213,7 +237,7 @@
   </article>
 
   <article class="project" id="italy-vlm">
-    <div class="num">05</div>
+    <div class="num">06</div>
     <h3>Is Italy sinking? A national vertical-land-motion screen</h3>
     <p class="summary">876 permanent GNSS stations go through explicit quality flags and then a Gaussian-process
       (kriging) surface with calibrated uncertainty. The surface is used to screen coastal cities and railways.
@@ -231,7 +255,7 @@
   </article>
 
   <article class="project" id="gnss-engine">
-    <div class="num">06</div>
+    <div class="num">07</div>
     <h3>GNSS positioning from scratch: from metres to millimetres</h3>
     <p class="summary">A readable positioning engine in pure Python: RINEX parsing, broadcast orbits, atmospheric
       models, least-squares and Kalman-filter SPP, DGNSS, and double-difference RTK with LAMBDA integer
@@ -259,7 +283,7 @@
   </div>
 
   <article class="project" id="flood">
-    <div class="num">07</div>
+    <div class="num">08</div>
     <h3>Mapping the May 2023 Emilia-Romagna flood from Sentinel-2, and measuring honestly how well it worked</h3>
     <p class="summary">A cloud-native pipeline streams only the needed pixels from the public Sentinel-2 archive and
       compares four flood-mapping methods, from a one-line index threshold to a classifier with hand labels.
@@ -280,7 +304,7 @@
   </article>
 
   <article class="project" id="sar-ships">
-    <div class="num">08</div>
+    <div class="num">09</div>
     <h3>Strait of Hormuz from Sentinel-1 radar: ship traffic and the Kharg Island oil spill</h3>
     <p class="summary">A Google Earth Engine app counts ships in the Strait of Hormuz from Sentinel-1 radar, which
       sees through cloud and works at night, and tracks daily traffic before and after the 2026 closure of the
@@ -303,7 +327,7 @@
   </article>
 
   <article class="project" id="lab-projects">
-    <div class="num">09</div>
+    <div class="num">10</div>
     <h3>Floods, earthquakes and lava from Sentinel-1 and Sentinel-2: three event studies</h3>
     <p class="summary">Three lab projects for the Space Geodesy and Geomatics course at Sapienza University of Rome,
       each processed from the Copernicus products and checked against an independent source.</p>
@@ -336,7 +360,7 @@
   <h2>What I bring to a remote team</h2>
   <div class="skills">
     <div><h3>Robotics</h3><p>Robot simulation in PyBullet and MuJoCo, reinforcement learning for control (PPO, Gymnasium, Stable-Baselines3), serial data acquisition from microcontrollers.</p></div>
-    <div><h3>Machine learning</h3><p>CNNs and transfer learning (Keras/TensorFlow), detection and box regression, behaviour cloning with closed-loop evaluation, gradient boosting, kriging/Gaussian processes, spatial cross-validation, Monte Carlo uncertainty, leakage control.</p></div>
+    <div><h3>Machine learning</h3><p>CNNs and transfer learning (Keras/TensorFlow), detection and box regression, behaviour cloning with closed-loop evaluation, neural-network surrogates for CFD, gradient boosting, kriging/Gaussian processes, spatial cross-validation, Monte Carlo uncertainty, leakage control.</p></div>
     <div><h3>Geodesy &amp; GNSS</h3><p>Reference frames, time-series analysis, PPP/RTK concepts, ambiguity resolution, deformation modelling.</p></div>
     <div><h3>Earth observation</h3><p>Sentinel-1/2, SAR and InSAR products (EGMS), Google Earth Engine, spectral indices, change detection, accuracy assessment.</p></div>
     <div><h3>Geospatial data engineering</h3><p>STAC, COG, GeoParquet, DuckDB, rasterio/GDAL, GeoPandas, pyproj; config-driven, cached pipelines.</p></div>
